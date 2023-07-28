@@ -60,3 +60,7 @@ make
 This should build the binaries to `./bin`.\
 Afterwards, you can run the binary as described in the "Use Release" section.
 
+# Configuration
+
+coming soon.\
+In meantime, read through the [default config](https://github.com/pk910/light-beaconchain-explorer/blob/master/config/default.config.yml). Most of it should be clear.
