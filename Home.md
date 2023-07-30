@@ -62,8 +62,7 @@ Afterwards, you can run the binary as described in the "Use Release" section.
 
 # Dependencies
 
-The explorer requires a postgres database, but you don't need to care about schema initialization or upgrades.\
-You just need to set the database credentials via the file and the explorer does everything else itself.
+The explorer requires a postgres database.
 
 # Configuration
 
