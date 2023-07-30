@@ -183,8 +183,7 @@ The `indexer` section contains all settings related to indexing.
 The explorer includes a indexing algorithm that keeps track of blocks from the latest epochs in memory.\
 This indexer data is used for live aggregations and caching too, so it is a required part of the explorer.
 
-The idexer processes epochs delayed. The latest epoch is not final and more votes from the follow up epoch may come in,  so this processing delay (`epochProcessingDelay`) should be at least 2.
-
+The indexer processes epochs delayed. The latest epoch is not final and more votes from the follow up epoch may come in,  so this processing delay (`epochProcessingDelay`) must be at least 2. Higher values might be reasonable for testnets with expected large reorgs (currently the explorer does not support reorgs of processed blocks - if it happens, it'll cause some non-critical index inconsistency)
 
 On startup, the explorer fills up the local cache with all blocks from the latest number of epochs defined by `prepopulateEpochs`. It must be at least as high as the `epochProcessingDelay`, as the explorer needs to know about all non-processed blocks to work properly.
 
