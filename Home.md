@@ -148,7 +148,7 @@ The `beaconapi` section configures the underlying beacon node api which is used 
 
 The most important setting in this section is the `endpoint` setting, which configures the URL to the underlying bn API.
 
-The explorer uses the default API endpoints only, so it should be compatible with any CL client.
+The explorer uses the [default API endpoints](https://ethereum.github.io/beacon-APIs/) only, so it should be compatible with any CL client.
 
 Due to the need to fetch assignment data for any epoch quickly, the beacon node needs to run with a higher amount of restore points.\
 For maximum performance, you may lower the restore point interval to 32 slots (default is much higher), however this comes with a significant increase of storage needs and may only be suitable for small testnets.\
