@@ -220,7 +220,7 @@ indexer:
 These sections configure the database credentials to the underlying postgres database.\
 It is split up into reader & writer credentials to allow more complex replication setups.\
 For small testnets / low access activity it's totally fine to use a local database and supply the same credentials to the reader & writer sections.\
-The explorer internally uses the reader database for all SELECT statements, and executed INSERT/UPDATE/DELETE queries vie the writer database.
+The explorer internally uses the reader database for all SELECT statements, and executes INSERT/UPDATE/DELETE queries via the writer database.
 
 You don't need to care about schema initialization or upgrades. The explorer will take care of that itself.
 
