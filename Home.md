@@ -1,5 +1,9 @@
 Welcome to the light-beaconchain-explorer wiki!
 
+My own test Instances:
+* [https://beaconlight-dev.pk910.de/](https://beaconlight-dev.pk910.de/)  (running for [ephemery](https://ephemery.dev/))
+* [https://beaconlight-devnet.pk910.de/](https://beaconlight-devnet.pk910.de/)  (running for [devnet-7](https://4844-devnet-7.ethpandaops.io/))
+
 # Setup
 
 ## Use Release
