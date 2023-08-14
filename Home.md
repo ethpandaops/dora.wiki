@@ -86,7 +86,7 @@ The following network configs are built in and can be used via the `name` settin
 * Goerli  (`prater`)
 * Sepolia (`sepolia`)
 
-To use a explorer in a custom testnet, supply the network genesis config (often called `config.yaml`) via the `configPath` setting.\
+To use a explorer in a custom testnet, set `name` to an empty string and supply the network genesis config (often called `config.yaml`) via the `configPath` setting.\
 If your testnet does not start from `MIN_GENESIS_TIME` + `GENESIS_DELAY` (eg. because min validator threshold was not reached at genesis), you need to supply the actual genesis time via the `genesisTimestamp` setting.
 
 Apart from the logic above, you may override the chain name (defaults to `CONFIG_NAME`) which is displayed on various explorer pages via the `displayName` setting.
