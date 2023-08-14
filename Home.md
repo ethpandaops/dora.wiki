@@ -2,7 +2,7 @@ Welcome to the light-beaconchain-explorer wiki!
 
 My own test Instances:
 * [https://beaconlight.ephemery.dev/](https://beaconlight.ephemery.dev/)  (running for [ephemery](https://ephemery.dev/))
-* [https://beaconlight-devnet.pk910.de/](https://beaconlight-devnet.pk910.de/)  (running for [devnet-7](https://4844-devnet-7.ethpandaops.io/))
+* [https://beaconlight-devnet8.pk910.de/](https://beaconlight-devnet8.pk910.de/)  (running for devnet-8)
 
 # Setup
 
