@@ -217,28 +217,39 @@ indexer:
   syncEpochCooldown: 2
 ```
 
-## `readerDatabase` / `writerDatabase`
+## `database`
 
-These sections configure the database credentials to the underlying postgres database.\
-It is split up into reader & writer credentials to allow more complex replication setups.\
-For small testnets / low access activity it's totally fine to use a local database and supply the same credentials to the reader & writer sections.\
-The explorer internally uses the reader database for all SELECT statements, and executes INSERT/UPDATE/DELETE queries via the writer database.
+The `database` section contains all settings related to the explorer database.
+
+There are different database engines supported:
+* `sqlite`  Local SQLite3 database
+* `pgsql` PgSQL database
+
+The PgSQL engine allows defining a separate set of writer credentials to allow more complex replication setups.\
+For small testnets / low access activity it's totally fine to use a local database and suppress the pgsqlWriter section completely.\
+When specifying both, the explorer uses the reader credentials for all SELECT statements, and executes INSERT/UPDATE/DELETE queries via the writer connection.
 
 You don't need to care about schema initialization or upgrades. The explorer will take care of that itself.
 
 ```
-readerDatabase:
-  host: "127.0.0.1"
-  port: 5432
-  user: ""
-  password: ""
-  name: ""
-  
-writerDatabase:
-  host: "127.0.0.1"
-  port: 5432
-  user: ""
-  password: ""
-  name: ""
-```
+database:
+  engine: "sqlite" # sqlite / pgsql
 
+  # sqlite settings
+  sqlite:
+    file: "./explorer-db.sqlite"
+
+  # pgsql settings
+  pgsql:
+    host: "127.0.0.1"
+    port: 5432
+    user: ""
+    password: ""
+    name: ""
+  pgsqlWriter: # optional separate writer connection (used for replication setups)
+    host: "127.0.0.1"
+    port: 5432
+    user: ""
+    password: ""
+    name: ""
+```
