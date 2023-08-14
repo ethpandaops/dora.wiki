@@ -225,9 +225,11 @@ There are different database engines supported:
 * `sqlite`  Local SQLite3 database
 * `pgsql` PgSQL database
 
+The SQLite engine stores all data in a local file, which is specified via the `file` setting. You may run the explorer completely in memory by setting the filename to `:memory:`. However, this comes with the negative effect of having to resynchronize the chain after each restart.
+
 The PgSQL engine allows defining a separate set of writer credentials to allow more complex replication setups.\
 For small testnets / low access activity it's totally fine to use a local database and suppress the pgsqlWriter section completely.\
-When specifying both, the explorer uses the reader credentials for all SELECT statements, and executes INSERT/UPDATE/DELETE queries via the writer connection.
+When specifying both sections, the explorer uses the normal credentials for all SELECT statements, and executes INSERT/UPDATE/DELETE queries via the writer connection.
 
 You don't need to care about schema initialization or upgrades. The explorer will take care of that itself.
 
