@@ -51,7 +51,7 @@ stop & remove container:
 
 ## Build from source
 
-To build the explorer from source, you need a machine with go 1.20 installed.
+To build the explorer from source, you need a machine with go 1.20 and a C compiler installed.
 
 Run the following commands to clone the repository and compile the binaries:
 
@@ -66,7 +66,8 @@ Afterwards, you can run the binary as described in the "Use Release" section.
 
 # Dependencies
 
-The explorer requires a postgres database.
+The explorer has no mandatory external dependencies. It can even run completely in memory only.\
+However, for best performance I recommend using a PostgreSQL database.
 
 # Configuration
 
