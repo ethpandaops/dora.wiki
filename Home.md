@@ -188,31 +188,32 @@ The `indexer` section contains all settings related to indexing.
 The explorer includes a indexing algorithm that keeps track of blocks from the latest epochs in memory.\
 This indexer data is used for live aggregations and caching too, so it is a required part of the explorer.
 
-On startup, the explorer fills up the local cache with all blocks from the latest number of epochs defined by `prepopulateEpochs`. It must be at least as high as the `epochProcessingDelay`, as the explorer needs to know about all non-processed blocks to work properly.
+On startup, the explorer fills up the local cache with all blocks from unfinalized epochs. The explorer needs to know about all non-finalized blocks in memory to work properly.
+To avoid a big memory consumption, the explorer moves block bodies from old unfinalized epochs into the db.
+The `inMemoryEpochs` setting controls how many unfinalized block bodies are kept in memory before being moved to the DB.
 
-The indexer processes epochs delayed. The latest epoch is not final and more votes from the follow up epoch may come in,  so this processing delay (`epochProcessingDelay`) must be at least 2. Higher values might be reasonable for testnets with expected large reorgs (currently the explorer does not support reorgs of processed blocks - if it happens, it'll cause some non-critical index inconsistency)
-
-Processed blocks are evicted from the local cache after `inMemoryEpochs` epochs. It must be at least as high as the `epochProcessingDelay`, but may easily be higher to speed up displaying latest block details (in exchange for memory consumption).
+On finalization, the explorer does the actual block & epoch processing.
+This includes doing vote & other aggregations and writing blocks & epoch stats to the db.
 
 Besides of indexing (which takes care of the head), there is also a synchronizer which takes care of indexing already passed epochs.\
-In multi process environments (where the explorer runs on multiple servers for load balancing), this synchronizer must run on one node only.\
+Synchronizing old epochs can be disabled via the `disableSynchronizer` setting.
+
+In multi process environments (where the explorer runs on multiple servers for load balancing), all writing db access must be done by one node only.\
 Updating the index from multiple explorer instances may cause DB inconsistencies. To disable writing to the database, you can set `disableIndexWriter` to `true` on non-primary nodes.
 
 During synchronization, there is a cooldown after each epoch to not overwhelm the bn api. The cooldown can be configured via `syncEpochCooldown`. It can be disabled, but will cause some high load on the the CL node during synchronization then ;)
 
 ```
 indexer:
-  # number of epochs to load on startup
-  prepopulateEpochs: 2
 
   # max number of epochs to keep in memory
   inMemoryEpochs: 3
 
-  # epoch processing delay (should be >= 2)
-  epochProcessingDelay: 2
-
-  # disable synchronizing and everything that writes to the db (indexer just maintains local cache)
+  # disable everything that writes to the db (indexer just maintains local cache)
   disableIndexWriter: false
+  
+  # disable synchronizer (don't index historic epochs)
+  disableSynchronizer: false
 
   # number of seconds to wait between each epoch (don't overload CL client)
   syncEpochCooldown: 2
