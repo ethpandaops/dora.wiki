@@ -154,7 +154,7 @@ beaconapi:
   # CL Client RPC
   endpoints:
     - name: "local"
-      url: "http://127.0.0.1:8545"
+      url: "http://127.0.0.1:5052"
       priority: 1  # higher priority clients are preferred for calls
       archive: true # node has historic states & blocks
 
@@ -164,6 +164,29 @@ beaconapi:
   # remote cache for page models
   redisCacheAddr: ""
   redisCachePrefix: ""
+```
+
+## `executionapi`
+
+The `executionapi` section configures the underlying execution nodes which are used to fetch data from.
+The explorer allows configuring multiple endpoints which are used to monitor the chain head.
+Dora does not require a execution client to work, but several features (deposit & beacon operation transaction tracking) will not work without.
+
+The explorer uses the common JSONRPC endpoints only, so it should be compatible with any EL client type.
+
+The endpoint url supports basic http authentication by encoding username & password via `http://<user>:<password>@127.0.0.1:5052/`.
+
+```
+executionapi:
+  # execution node rpc endpoints
+  endpoints:
+    - name: "local"
+      url: "http://127.0.0.1:8545"
+      priority: 1  # higher priority clients are preferred for calls
+      archive: true # node has historic states & blocks
+
+  # batch size for log event calls
+  depositLogBatchSize: 1000
 ```
 
 ## `indexer`
