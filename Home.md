@@ -2,7 +2,7 @@ Welcome to the dora-the-explorer wiki!
 
 My own test Instances:
 * [https://beaconlight.ephemery.dev/](https://beaconlight.ephemery.dev/)  (running for [ephemery](https://ephemery.dev/))
-* [https://beaconlight-devnet8.pk910.de/](https://beaconlight-devnet8.pk910.de/)  (running for devnet-8)
+* [https://dora-holesky.pk910.de/](https://dora-holesky.pk910.de/)  (running for [holesky](https://holesky.ethpandaops.io/))
 
 # Setup
 
