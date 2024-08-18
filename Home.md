@@ -8,11 +8,11 @@ My own test Instances:
 
 ## Use Release
 
-To run the explorer, you need to create a configuration file first. Download a copy of the [default config](https://github.com/pk910/dora-the-explorer/blob/master/config/default.config.yml) and change it for your needs.
+To run the explorer, you need to create a configuration file first. Download a copy of the [default config](https://github.com/ethpandaops/dora/blob/master/config/default.config.yml) and change it for your needs.
 
-Afterwards, download the latest binary for your distribution from the [releases page](https://github.com/pk910/dora-the-explorer/releases) and start the explorer with the following command:
+Afterwards, download the latest binary for your distribution from the [releases page](https://github.com/ethpandaops/dora/releases) and start the explorer with the following command:
 ```
-./explorer_linux_amd64 -config=explorer-config.yaml
+./dora-explorer -config=explorer-config.yaml
 ```
 You should now be able to access the explorer via http://localhost:8080
 
@@ -21,33 +21,33 @@ You should now be able to access the explorer via http://localhost:8080
 I'm maintaining a docker image for this explorer: [pk910/dora-the-explorer](https://hub.docker.com/r/pk910/dora-the-explorer)
 
 There are various images available:
-* `latest`: The latest release
-* `unstable`: That latest `master` branch version (automatically built)
+* `latest`: The latest stable release
+* `unstable`: That latest `master` branch version (automatically built, unstable)
 * `v1.x.x`: Version specific images for all releases.
 
 Follow these steps to run the docker image:
-1. Create a copy of the [default config](https://github.com/pk910/dora-the-explorer/blob/master/config/default.config.yml) and change it for your needs.\
-   You'll especially need to configure the `chain`, `beaconapi` & `database` sections.
+1. Create a copy of the [default config](https://github.com/ethpandaops/dora/blob/master/config/default.config.yml) and change it for your needs.\
+   You'll especially need to configure the `beaconapi`, `executionapi` & `database` sections.
    ```
-   wget -O explorer-config.yaml https://raw.githubusercontent.com/pk910/dora-the-explorer/master/config/default.config.yml
+   wget -O explorer-config.yaml https://raw.githubusercontent.com/ethpandaops/dora/master/config/default.config.yml
    nano explorer-config.yaml
    ```
 3. Start the container
    ```
-   docker run -d --restart unless-stopped --name=beaconlight -v $(pwd):/config -p 8080:8080 -it pk910/dora-the-explorer:latest -config=/config/explorer-config.yaml
+   docker run -d --restart unless-stopped --name=dora -v $(pwd):/config -p 8080:8080 -it pk910/dora-the-explorer:latest -config=/config/explorer-config.yaml
    ```
 
 You should now be able to access the explorer via http://localhost:8080
 
 read logs:
 
-`docker logs beaconlight --follow`
+`docker logs dora --follow`
 
 stop & remove container:
 
-`docker stop beaconlight`
+`docker stop dora`
 
-`docker rm -f beaconlight`
+`docker rm -f dora`
 
 ## Build from source
 
@@ -56,8 +56,8 @@ To build the explorer from source, you need a machine with go 1.20 and a C compi
 Run the following commands to clone the repository and compile the binaries:
 
 ```
-git clone https://github.com/pk910/dora-the-explorer.git
-cd dora-the-explorer
+git clone https://github.com/ethpandaops/dora.git
+cd dora
 make
 ```
 
@@ -72,38 +72,9 @@ However, for best performance I recommend using a PostgreSQL database.
 # Configuration
 
 There is a default configuration that should be used as a base for your own explorer configuration.\
-You can find the default config here: [/config/default.config.yml](https://github.com/pk910/dora-the-explorer/blob/master/config/default.config.yml)
+You can find the default config here: [/config/default.config.yml](https://github.com/ethpandaops/dora/blob/master/config/default.config.yml)
 
 The configuration sections are described more detailed below:
-
-## `chain`
-
-The `chain` section configures the chain details the explorer is running for.
-
-You can either use one of the built in configurations via the `name` setting or supply your own custom network config via the `configPath`/`genesisTimestamp` settings.
-
-The following network configs are built in and can be used via the `name` setting:
-* Mainnet (`mainnet`)
-* Goerli  (`prater`)
-* Sepolia (`sepolia`)
-
-To use a explorer in a custom testnet, set `name` to an empty string and supply the network genesis config (often called `config.yaml`) via the `configPath` setting.\
-If your testnet does not start from `MIN_GENESIS_TIME` + `GENESIS_DELAY` (eg. because min validator threshold was not reached at genesis), you need to supply the actual genesis time via the `genesisTimestamp` setting.
-
-Apart from the logic above, you may override the chain name (defaults to `CONFIG_NAME`) which is displayed on various explorer pages via the `displayName` setting.
-
-```
-chain:
-  # use built in config by name ("mainnet", "prater", "sepolia")
-  name: "mainnet"
-  
-  # or use custom network config
-  #genesisTimestamp: 1688126460
-  #configPath: "../ephemery/config.yaml"
-  
-  # override chain name for UI
-  displayName: "My Testnet"
-```
 
 ## `server`
 
@@ -127,16 +98,20 @@ The `ethExplorerLink` setting is used to configure links to a EL block explorer.
 
 The `validatorNamesYaml` / `validatorNamesInventory` settings can be used to give validator indexes a name.\
 You can either supply validator names via a yaml file following [this format](https://github.com/pk910/dora-the-explorer/blob/master/validator_names.yaml) via `validatorNamesYaml`.\
-Or you can configure the explorer to fetch validator names from a pandaops inventory api via `validatorNamesYaml` (see [this](#) for more details on the api).
+Or you can configure the explorer to fetch validator names from a ethPandaOps inventory api via `validatorNamesYaml` (see [this](#) for more details on the api).
 
 ```
 frontend:
   enabled: true # Enable or disable to web frontend
   debug: false # for development only, loads templates and static files from FS instead of using the embedded files
+  pprof: false # enable pprof endpoint at /debug/pprof/
+  minify: false # minify html templates
 
   # Name of the site, displayed in the title tag
-  siteName: "Beaconchain Light"
-  siteSubtitle: "Ephemery"
+  siteLogo: "" # custom logo image url
+  siteName: "Dora the Explorer"
+  siteSubtitle: "Testnet XY"
+  siteDescription: "lightweight beaconchain explorer for testnet xy"
   
   # link to EL Explorer
   ethExplorerLink: "https://explorer.ephemery.dev/"
@@ -144,24 +119,30 @@ frontend:
   # file or inventory url to load validator names from
   validatorNamesYaml: "validator_names.yaml"
   #validatorNamesInventory: "https://config.4844-devnet-7.ethpandaops.io/api/v1/nodes/validator-ranges"
+
+  # page timeouts
+  pageCallTimeout: 55s
+  httpReadTimeout: 15s
+  httpWriteTimeout: 15s
+  httpIdleTimeout: 20s
 ```
 
 
 ## `beaconapi`
 
-The `beaconapi` section configures the underlying beacon node api which is used to fetch all beaconchain data from.
+The `beaconapi` section configures the underlying beacon nodes which are used to fetch data from.
+The explorer allows configuring multiple endpoints which are used in parallel to grab the latest data from all nodes.
+Dora needs at least one reachable beacon node to start up, but the more nodes are connected the better the fork & orphaned block tracking works.
 
-The most important setting in this section is the `endpoint` setting, which configures the URL to the underlying bn API.
+The explorer uses the [default API endpoints](https://ethereum.github.io/beacon-APIs/) only, so it should be compatible with any CL client type.
 
-The explorer uses the [default API endpoints](https://ethereum.github.io/beacon-APIs/) only, so it should be compatible with any CL client.
-
-Due to the need to fetch assignment data for any epoch quickly, the beacon node needs to run with a higher amount of restore points.\
-For maximum performance, you may lower the restore point interval to 32 slots (default is much higher), however this comes with a significant increase of storage needs and may only be suitable for small testnets.\
+During synchronization, dora needs to fetch all blocks & the dependent beacon state of each epoch once, so at least one connected beacon node should run with historic block & state reconstruction enabled.
+For maximum performance, you may also lower the restore point interval to 32 slots (default is much higher), however this comes with a significant increase of storage needs and may only be suitable for small testnets.\
 The lighthouse flag to set the restore point interval is `--slots-per-restore-point 32`
 
 The endpoint url supports basic http authentication by encoding username & password via `http://<user>:<password>@127.0.0.1:5052/`.
 
-Besides of the `endpoint` there are also some caching related settings in this section. This cache is mostly used to cache page models (not RPC calls), so the location of these settings might be moved to the `frontend` section in future :)\
+Besides of the `endpoints` there are also some caching related settings in this section. This cache is mostly used to cache page models (not RPC calls), so the location of these settings might be moved to the `frontend` section in future :)\
 There are two caching types supported:
 * Local caching: cache directly in the explorer process, limited by the `localCacheSize` setting (in MByte)
 * Redis caching: remote redis cache, configured via `redisCacheAddr`. \
@@ -171,7 +152,11 @@ There are two caching types supported:
 ```
 beaconapi:
   # CL Client RPC
-  endpoint: "http://127.0.0.1:5052"
+  endpoints:
+    - name: "local"
+      url: "http://127.0.0.1:8545"
+      priority: 1  # higher priority clients are preferred for calls
+      archive: true # node has historic states & blocks
 
   # local cache for page models
   localCacheSize: 100 # 100MB
@@ -189,17 +174,14 @@ The explorer includes a indexing algorithm that keeps track of blocks from the l
 This indexer data is used for live aggregations and caching too, so it is a required part of the explorer.
 
 On startup, the explorer fills up the local cache with all blocks from unfinalized epochs. The explorer needs to know about all non-finalized blocks in memory to work properly.
-To avoid a big memory consumption, the explorer moves block bodies from old unfinalized epochs into the db.
-The `inMemoryEpochs` setting controls how many unfinalized block bodies are kept in memory before being moved to the DB.
+To avoid a big memory consumption, the explorer moves block bodies from old unfinalized epochs into the db ("pruning").
+The `inMemoryEpochs` setting controls how many unfinalized block bodies are kept in memory before being pruned and moved to the DB.
 
-On finalization, the explorer does the actual block & epoch processing.
+On finalization, the explorer does the final block & epoch processing.
 This includes doing vote & other aggregations and writing blocks & epoch stats to the db.
 
 Besides of indexing (which takes care of the head), there is also a synchronizer which takes care of indexing already passed epochs.\
 Synchronizing old epochs can be disabled via the `disableSynchronizer` setting.
-
-In multi process environments (where the explorer runs on multiple servers for load balancing), all writing db access must be done by one node only.\
-Updating the index from multiple explorer instances may cause DB inconsistencies. To disable writing to the database, you can set `disableIndexWriter` to `true` on non-primary nodes.
 
 During synchronization, there is a cooldown after each epoch to not overwhelm the bn api. The cooldown can be configured via `syncEpochCooldown`. It can be disabled, but will cause some high load on the the CL node during synchronization then ;)
 
@@ -208,12 +190,15 @@ indexer:
 
   # max number of epochs to keep in memory
   inMemoryEpochs: 3
-
-  # disable everything that writes to the db (indexer just maintains local cache)
-  disableIndexWriter: false
   
   # disable synchronizer (don't index historic epochs)
   disableSynchronizer: false
+
+  # reset synchronization state to this epoch on startup - only use to resync database, comment out afterwards
+  #resyncFromEpoch: 0
+
+  # force re-synchronization of epochs that are already present in DB - only use to fix missing data after schema upgrades
+  #resyncForceUpdate: true
 
   # number of seconds to wait between each epoch (don't overload CL client)
   syncEpochCooldown: 2
